@@ -41,7 +41,7 @@ FROM quay.io/bfren-bin/figlet:2.2.5-261125 AS figlet
 FROM quay.io/bfren/alpine AS alpine
 
 # ADD checks the branch's latest commit on every build, so a cached copy of an older commit is never used
-ADD https://github.com/bfren/docker-alpine.git#v4.0.4 /tmp/docker-alpine
+ADD https://github.com/bfren/docker-alpine.git#v4.0.5 /tmp/docker-alpine
 
 
 #======================================================================================================================
@@ -49,20 +49,10 @@ ADD https://github.com/bfren/docker-alpine.git#v4.0.4 /tmp/docker-alpine
 #======================================================================================================================
 
 FROM quay.io/bfren-bin/debian:13.8-slim AS install
-COPY --from=build /log /etc/bf/BUILD
-COPY --from=alpine /tmp/docker-alpine/overlay /
-COPY --from=busybox / /bin
-COPY --from=nushell / /
-COPY --from=figlet / /
-# CA certificate bundle (used by Nushell for HTTPS) - copied from Alpine rather than installing ca-certificates,
-# which pulls in openssl and runs update-ca-certificates over every certificate (very slow under QEMU)
-COPY --from=alpine /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
 ARG BF_IMAGE
 ARG BF_PUBLISHING
 ARG BF_VERSION
-
-COPY ./overlay /
 
 ENV \
     # path to bf configuration - installation script requires this
@@ -75,6 +65,24 @@ ENV \
     BF_UPGRADE_PACKAGES=1 \
     # Nushell version string to check against installed verion after installation
     NU_VERSION=0.117.0
+
+RUN \
+    # upgrade packages before busybox is installed, as the Alpine image does (where upgrading afterwards replaced
+    # /bin/busybox with Alpine's build) - Nushell is not installed yet, so this uses apt-get directly rather than
+    # 'bf pkg upgrade'
+    if [ "${BF_UPGRADE_PACKAGES}" = "1" ] ; then \
+        apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y ; \
+    fi
+
+COPY --from=build /log /etc/bf/BUILD
+COPY --from=alpine /tmp/docker-alpine/overlay /
+COPY --from=busybox / /bin
+COPY --from=nushell / /
+COPY --from=figlet / /
+# CA certificate bundle (used by Nushell for HTTPS) - copied from Alpine rather than installing ca-certificates,
+# which pulls in openssl and runs update-ca-certificates over every certificate (very slow under QEMU)
+COPY --from=alpine /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY ./overlay /
 
 RUN \
     # delete all binaries that will be replaced by busybox - those in ${IGNORE} keep their Debian (GNU) versions, e.g.:
