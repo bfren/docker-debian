@@ -41,7 +41,7 @@ FROM quay.io/bfren-bin/figlet:2.2.5-261125 AS figlet
 FROM quay.io/bfren/alpine AS alpine
 
 # ADD checks the branch's latest commit on every build, so a cached copy of an older commit is never used
-ADD https://github.com/bfren/docker-alpine.git#v4.0.2 /tmp/docker-alpine
+ADD https://github.com/bfren/docker-alpine.git#v4.0.4 /tmp/docker-alpine
 
 
 #======================================================================================================================
