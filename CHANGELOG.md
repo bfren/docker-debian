@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.4] - 2026-12-03
+
+### Changed
+
+- The Alpine overlay is updated to [4.0.4](https://github.com/bfren/docker-alpine/blob/v4.0.4/CHANGELOG.md) (from
+  4.0.2). This image keeps its own `apt`-based `bf pkg`, so Alpine's new `bf pkg install --fallback-revision` and
+  `bf pkg installed` are not available here.
+
 ## [6.0.3] - 2026-11-25
 
 ### Changed
@@ -56,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - BusyBox applets are installed as symlinks instead of hard links, so they cannot be split from `/bin/busybox` when
   layers are copied or cached.
 
+[6.0.4]: https://github.com/bfren/docker-debian/compare/v6.0.3...v6.0.4
 [6.0.3]: https://github.com/bfren/docker-debian/compare/v6.0.2...v6.0.3
 [6.0.2]: https://github.com/bfren/docker-debian/compare/v6.0.1...v6.0.2
 [6.0.1]: https://github.com/bfren/docker-debian/compare/v6.0.0...v6.0.1
