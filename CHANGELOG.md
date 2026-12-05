@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.1.0] - 2026-12-05
+
+### Changed
+
+- The Alpine overlay is updated to [4.1.0](https://github.com/bfren/docker-alpine/blob/v4.1.0/CHANGELOG.md).
+- BusyBox 1.38.0 (was 1.37.0), from bfren-bin build [261205](https://github.com/bfren/busybox/releases/tag/v261205).
+- figlet 2.2.5 and Nushell 0.117.0 are rebuilt (bfren-bin builds
+  [261205](https://github.com/bfren/figlet/releases/tag/v261205) and
+  [261205](https://github.com/bfren/nushell/releases/tag/v261205)). Their versions are unchanged.
+
 ## [6.0.5] - 2026-12-03
 
 ### Changed
@@ -73,6 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - BusyBox applets are installed as symlinks instead of hard links, so they cannot be split from `/bin/busybox` when
   layers are copied or cached.
 
+[6.1.0]: https://github.com/bfren/docker-debian/compare/v6.0.5...v6.1.0
 [6.0.5]: https://github.com/bfren/docker-debian/compare/v6.0.4...v6.0.5
 [6.0.4]: https://github.com/bfren/docker-debian/compare/v6.0.3...v6.0.4
 [6.0.3]: https://github.com/bfren/docker-debian/compare/v6.0.2...v6.0.3

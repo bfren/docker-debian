@@ -34,7 +34,7 @@ my-image/
 2. Write the `Dockerfile`:
 
 ```dockerfile
-FROM quay.io/bfren/debian:debian13-6.0
+FROM quay.io/bfren/debian:debian13-6.1
 
 ARG BF_IMAGE=my-image
 ARG BF_VERSION=1.0.0
@@ -86,12 +86,12 @@ Images are published to Docker Hub (`bfren/debian`) and Quay.io (`quay.io/bfren/
 | ----------------------------- | ---------------------- | ----------------------------------------------------- |
 | `debianX`                     | `debian13`             | You want the latest image for a Debian version        |
 | `debianX-MAJOR`               | `debian13-6`           | You want updates, but not breaking changes            |
-| `debianX-MINOR`               | `debian13-6.0`         | You want fixes only - **recommended for building on** |
-| `debianX-VERSION`             | `debian13-6.0.5`       | You want to pin this image exactly                    |
+| `debianX-MINOR`               | `debian13-6.1`         | You want fixes only - **recommended for building on** |
+| `debianX-VERSION`             | `debian13-6.1.0`       | You want to pin this image exactly                    |
 | `debianX.Y`                   | `debian13.8`           | You want an exact Debian point release                |
-| `debianX.Y-VERSION`           | `debian13.8-6.0.5`     | You want to pin both                                  |
-| `NAME`, `NAME-MAJOR` …        | `trixie`, `trixie-6.0` | As above, using the Debian release name               |
-| `latest`, `6`, `6.0`, `6.0.5` |                        | As above, on the newest Debian version                |
+| `debianX.Y-VERSION`           | `debian13.8-6.1.0`     | You want to pin both                                  |
+| `NAME`, `NAME-MAJOR` …        | `trixie`, `trixie-6.1` | As above, using the Debian release name               |
+| `latest`, `6`, `6.1`, `6.1.0` |                        | As above, on the newest Debian version                |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
