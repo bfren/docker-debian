@@ -10,7 +10,7 @@ RUN \
     echo "Platform: ${TARGETPLATFORM}" >> /log && \
     echo "Debian: 12.15" >> /log && \
     echo "Busybox: 1.38.0" >> /log && \
-    echo "Nushell: 0.117.0" >> /log
+    echo "Nushell: 0.118.0" >> /log
 
 
 #======================================================================================================================
@@ -24,7 +24,7 @@ FROM quay.io/bfren-bin/busybox:1.38.0-261216 AS busybox
 # STAGE 2: load nushell
 #======================================================================================================================
 
-FROM quay.io/bfren-bin/nushell:0.117.0-bookworm-261205 AS nushell
+FROM quay.io/bfren-bin/nushell:0.118.0-bookworm-261221 AS nushell
 
 
 #======================================================================================================================
@@ -41,7 +41,7 @@ FROM quay.io/bfren-bin/figlet:2.2.5-261205 AS figlet
 FROM quay.io/bfren/alpine AS alpine
 
 # ADD checks the branch's latest commit on every build, so a cached copy of an older commit is never used
-ADD https://github.com/bfren/docker-alpine.git#v4.1.1 /tmp/docker-alpine
+ADD https://github.com/bfren/docker-alpine.git#v4.1.2 /tmp/docker-alpine
 
 
 #======================================================================================================================
@@ -64,7 +64,7 @@ ENV \
     #   1: yes
     BF_UPGRADE_PACKAGES=1 \
     # Nushell version string to check against installed verion after installation
-    NU_VERSION=0.117.0
+    NU_VERSION=0.118.0
 
 RUN \
     # upgrade packages before busybox is installed, as the Alpine image does (where upgrading afterwards replaced
