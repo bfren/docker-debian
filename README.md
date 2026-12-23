@@ -87,11 +87,11 @@ Images are published to Docker Hub (`bfren/debian`) and Quay.io (`quay.io/bfren/
 | `debianX`                     | `debian13`             | You want the latest image for a Debian version        |
 | `debianX-MAJOR`               | `debian13-6`           | You want updates, but not breaking changes            |
 | `debianX-MINOR`               | `debian13-6.1`         | You want fixes only - **recommended for building on** |
-| `debianX-VERSION`             | `debian13-6.1.2`       | You want to pin this image exactly                    |
+| `debianX-VERSION`             | `debian13-6.1.3`       | You want to pin this image exactly                    |
 | `debianX.Y`                   | `debian13.8`           | You want an exact Debian point release                |
-| `debianX.Y-VERSION`           | `debian13.8-6.1.2`     | You want to pin both                                  |
+| `debianX.Y-VERSION`           | `debian13.8-6.1.3`     | You want to pin both                                  |
 | `NAME`, `NAME-MAJOR` …        | `trixie`, `trixie-6.1` | As above, using the Debian release name               |
-| `latest`, `6`, `6.1`, `6.1.2` |                        | As above, on the newest Debian version                |
+| `latest`, `6`, `6.1`, `6.1.3` |                        | As above, on the newest Debian version                |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -124,14 +124,14 @@ Building, starting, the saved environment and the `bf` module work exactly as th
 
 ### What is different from Alpine
 
-| Area                 | Alpine                             | Debian                                                                                                                  |
-| -------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Package manager      | `apk`                              | `apt-get` - `bf pkg install`, `remove` and `upgrade` run `apt-get update` first, then the action, non-interactively     |
-| Recommended packages | n/a                                | Not installed (`Install-Recommends` and `Install-Suggests` are `0`)                                                     |
-| C library            | musl                               | glibc                                                                                                                   |
-| Utilities            | Alpine's own Busybox               | Busybox replaces the Debian equivalents (except `dpkg`, `grep`, `find` and a few others that Debian's packages rely on) |
-| `bf clean`           | Removes the `apk` cache            | Removes `/var/lib/apt/lists` and `/usr/share/man`                                                                       |
-| `bf tz`              | Installs `tzdata`, then removes it | Uses the `tzdata` already in Debian                                                                                     |
+| Area                 | Alpine                                     | Debian                                                                                                                  |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Package manager      | `apk`                                      | `apt-get` - `bf pkg install`, `remove` and `upgrade` run `apt-get update` first, then the action, non-interactively     |
+| Recommended packages | n/a                                        | Not installed (`Install-Recommends` and `Install-Suggests` are `0`)                                                     |
+| C library            | musl                                       | glibc                                                                                                                   |
+| Utilities            | Alpine's own Busybox                       | Busybox replaces the Debian equivalents (except `dpkg`, `grep`, `find` and a few others that Debian's packages rely on) |
+| `bf clean`           | Removes the `apk` cache                    | Removes `/var/lib/apt/lists` and `/usr/share/man`                                                                       |
+| `bf tz`              | Uses the `tzdata` installed with the image | Uses the `tzdata` already in Debian                                                                                     |
 
 Everything else - `bf env`, `bf write`, `bf fs`, `bf ch`, `bf esh`, `bf http`, `bf user`, `bf test` and the rest - is the same code, so scripts you write for one image work on the other apart from package names.
 
